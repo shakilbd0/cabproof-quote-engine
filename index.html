@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cab-Proof $10k MRR Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0d1012;
+      --foreground: #f3f5f7;
+      --card: #15191d;
+      --card-border: #262c33;
+      --border: #262c33;
+      --muted-foreground: #949ea8;
+      --primary: #e5a23c;
+      --primary-foreground: #111315;
+      --secondary: #1e242a;
+      --secondary-foreground: #e2e8f0;
+      --link: #e5a23c;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Cab-Proof Quote Engine — A-to-Z Suite</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Target: $10,000 MRR</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Find heavy-equipment leads, send voicemail SMS pitches, generate 1-page client sites, and deploy missed-call text-back in minutes.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap text-xs">
+        <span id="freshnessBadge" class="text-[var(--muted-foreground)] font-mono">Synced: just now</span>
+        <a href="https://shakilbd0.github.io/cabproof-quote-engine/demo/?biz=Black+Bear+Forestry+Mulching&amp;city=Tyler%2C+TX&amp;phone=(903)+253-5590" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition font-semibold no-underline">
+          Preview Live Public Demo ↗
+        </a>
+        <button id="btnLoadSamples" onclick="loadSampleProspects()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition font-medium">
+          + Reload 8 Verified Leads
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)] text-xs font-medium" aria-label="Main Tabs">
+      <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--primary)] text-[var(--primary-foreground)]">1. Command Center</button>
+      <button onclick="switchTab('crm')" id="tab-crm" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]">2. Lead Finder &amp; CRM</button>
+      <button onclick="switchTab('builder')" id="tab-builder" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]">3. 1-Click Site Builder</button>
+      <button onclick="switchTab('automation')" id="tab-automation" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]">4. Missed-Call &amp; Reviews</button>
+      <button onclick="switchTab('upsell')" id="tab-upsell" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]">5. GBP &amp; Reels Pack</button>
+      <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]">6. Setup &amp; Backup</button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium shadow-lg"></div>
+
+    <!-- ================= TAB 1: OVERVIEW ================= -->
+    <section id="panel-overview" class="space-y-4">
+      <!-- MRR Goal Progress -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Verified Live Recurring Revenue</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="kpiMrr" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums">$0</span>
+              <span class="text-xs text-[var(--muted-foreground)]">/ $10,000 MRR goal (<span id="kpiClientsNeeded">17 clients @ $597/mo</span>)</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <span id="kpiMrrPct" class="text-sm font-bold font-mono">0%</span>
+            <div class="text-xs text-[var(--muted-foreground)]">Source: Active Paid CRM Deals</div>
+          </div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div id="mrrBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Pipeline Prospects</div>
+          <div id="kpiTotalLeads" class="text-xl font-bold font-mono mt-1">0</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Target: 30 added/day</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Voicemail SMS Sent</div>
+          <div id="kpiContacted" class="text-xl font-bold font-mono mt-1">0</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">9 AM – 3 PM window</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Demos / Calls Active</div>
+          <div id="kpiDemos" class="text-xl font-bold font-mono mt-1">0</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Hot follow-ups</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Paying Clients</div>
+          <div id="kpiPaid" class="text-xl font-bold font-mono mt-1">0</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Est. ~92% net margin</div>
+        </div>
+      </div>
+
+      <!-- Readiness Exceptions & Prioritized Action Queue -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Prioritized Next Actions</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Owner: You</span>
+          </div>
+          <ul id="nextActionsList" class="space-y-2 text-xs"></ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">System Readiness &amp; Missing Data</h2>
+            <button onclick="switchTab('settings')" class="text-xs underline text-[var(--link)]">Configure</button>
+          </div>
+          <div id="readinessList" class="space-y-2 text-xs"></div>
+          <div class="pt-2 border-t border-[var(--border)]">
+            <div class="text-xs font-semibold mb-1.5">Recent Audit Trail</div>
+            <div id="auditList" class="space-y-1 text-xs text-[var(--muted-foreground)] font-mono"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: LEAD FINDER & CRM ================= -->
+    <section id="panel-crm" class="hidden space-y-4">
+      <!-- 1-Click Google Maps Blue-Ocean Lead Launcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Step 1: 1-Click Google Maps Blue-Ocean Lead Launcher</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Look for 4.5+ stars, cell phone listed, and NO website or just a Facebook link.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <select id="searchNiche" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+            <option value="Forestry Mulching">Forestry Mulching ($3k–$15k/job)</option>
+            <option value="Land Clearing Excavation">Land Clearing &amp; Excavation</option>
+            <option value="Septic Tank Service">Septic Tank Install &amp; Pumping</option>
+            <option value="Spray Foam Insulation">Spray Foam Insulation</option>
+            <option value="Mobile Heavy Duty Truck Repair">Mobile Heavy Diesel Repair</option>
+          </select>
+          <input id="searchCity" type="text" value="Tyler, TX" placeholder="City, State (e.g. Ocala, FL)" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          <button onclick="openMapsSearch()" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition">
+            Open Google Maps Leads ↗
+          </button>
+          <button onclick="randomHotMarket()" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium">
+            Pick High-Growth Rural Town
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick-Add Prospect Form -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-bold">Step 2: Log Prospect &amp; Auto-Write Voicemail SMS</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 text-xs">
+          <input id="leadBiz" type="text" placeholder="Business Name *" class="sm:col-span-2 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <input id="leadPhone" type="text" placeholder="Cell Phone *" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <input id="leadCity" type="text" placeholder="City, State" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <select id="leadPlan" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <option value="597">$597/mo Core</option>
+            <option value="997">$997/mo Pro</option>
+          </select>
+          <button onclick="addLead()" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition">
+            + Add Prospect
+          </button>
+        </div>
+      </div>
+
+      <!-- CRM Table + Script Drawer -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 overflow-x-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Prospect Pipeline</h2>
+            <select id="filterStage" onchange="renderCRM()" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <option value="ALL">All Stages</option>
+              <option value="New">New</option>
+              <option value="Voicemail Texted">Voicemail Texted</option>
+              <option value="Demo Sent">Demo Sent</option>
+              <option value="Paid Active">Paid Active</option>
+            </select>
+          </div>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2">Business</th>
+                <th class="py-2 px-2">Phone</th>
+                <th class="py-2 px-2">Stage</th>
+                <th class="py-2 px-2">Plan</th>
+                <th class="py-2 pl-2 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crmTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Instant Personalized Script Box -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">1-Click Outreach Scripts</h2>
+            <span id="selectedLeadBadge" class="text-xs text-[var(--muted-foreground)]">Select a lead</span>
+          </div>
+          <div class="flex gap-1 text-xs">
+            <button onclick="setScriptMode('vm')" id="sm-vm" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Voicemail SMS</button>
+            <button onclick="setScriptMode('demo')" id="sm-demo" class="px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Send Demo</button>
+            <button onclick="setScriptMode('close')" id="sm-close" class="px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Stripe Close</button>
+          </div>
+          <textarea id="scriptOutput" rows="6" class="w-full p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed"></textarea>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="copyText('scriptOutput', 'SMS Script copied!')" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+              Copy SMS Text
+            </button>
+            <button onclick="openLeadCustomDemo()" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-semibold">
+              Open Custom Demo ↗
+            </button>
+            <button onclick="sendLeadToBuilder()" class="col-span-2 px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-medium">
+              Customize &amp; Export Standalone HTML →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: 1-CLICK SITE BUILDER ================= -->
+    <section id="panel-builder" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Builder Controls -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">1-Click Client Quote Website Generator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Generates a complete mobile-first HTML site ready for free hosting on Netlify Drop or Cloudflare Pages.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Client Business Name</label>
+              <input id="sbBiz" oninput="updateSitePreview()" type="text" value="Ironclad Forestry Mulching" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Niche Trade</label>
+              <select id="sbNiche" onchange="applyNichePreset()" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <option value="mulching">Forestry Mulching &amp; Land Clearing</option>
+                <option value="septic">Septic Tank Install &amp; Pumping</option>
+                <option value="foam">Spray Foam &amp; Crawlspace</option>
+                <option value="diesel">24/7 Mobile Heavy Diesel Repair</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Contractor Cell Phone (for SMS Quotes)</label>
+              <input id="sbPhone" oninput="updateSitePreview()" type="text" value="(903) 555-0194" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-[var(--muted-foreground)] mb-1">Service Area (City / Counties)</label>
+              <input id="sbArea" oninput="updateSitePreview()" type="text" value="East Texas &amp; Surrounding Counties" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[var(--muted-foreground)] mb-1">Headline Promise</label>
+              <input id="sbHeadline" oninput="updateSitePreview()" type="text" value="Clear Thick Brush, Trees &amp; Overgrown Lots in Days — Get a Same-Day Ballpark Quote" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[var(--muted-foreground)] mb-1">Featured 5-Star Google Review</label>
+              <input id="sbReview" oninput="updateSitePreview()" type="text" value="Cleared 4 acres of thick cedar and briars in one afternoon. Best crew in the county!" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[var(--muted-foreground)] mb-1">Optional Form Webhook URL (Leave blank to send leads directly via pre-filled SMS to contractor's phone!)</label>
+              <input id="sbWebhook" oninput="updateSitePreview()" type="text" placeholder="https://formspree.io/f/... or GoHighLevel Webhook (optional)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2 text-xs">
+            <button onclick="downloadClientSite()" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition">
+              ⬇ Download Ready-to-Host index.html
+            </button>
+            <button onclick="copyClientSiteCode()" class="px-3 py-2.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium">
+              Copy Raw HTML
+            </button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <strong>Zero-Cost Hosting Tip:</strong> Drag the downloaded <code>index.html</code> into <strong>app.netlify.com/drop</strong> or <strong>Cloudflare Pages</strong> to get a live HTTPS demo link in 15 seconds for $0.
+          </p>
+        </div>
+
+        <!-- Live Mobile Preview -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">Live Mobile Customer Preview</span>
+            <span class="text-[var(--muted-foreground)]">SMS-First Instant Quote Mode</span>
+          </div>
+          <div id="sitePreviewBox" class="border border-[var(--border)] rounded-xl p-4 bg-[var(--background)] space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: MISSED-CALL & REVIEWS AUTOMATION ================= -->
+    <section id="panel-automation" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Zero-GHL Twilio Serverless Generator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">$1.15/mo Stack — Skip $97/mo Software</span>
+            <h2 class="text-sm font-bold mt-1.5">Missed-Call Text-Back Generator (Twilio Serverless)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Buy a $1.15 local Twilio number, paste this auto-generated function into Twilio Functions, and have the contractor dial <code>*71</code> + Twilio number so unanswered calls auto-text the caller!
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <input id="twBiz" oninput="renderAutomations()" type="text" value="Ironclad Forestry Mulching" placeholder="Client Business Name" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            <input id="twOwnerCell" oninput="renderAutomations()" type="text" value="+19035550194" placeholder="Owner Cell (+1...)" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            <input id="twQuoteUrl" oninput="renderAutomations()" type="text" value="https://ironclad-quote.pages.dev" placeholder="Client Quote Site URL" class="sm:col-span-2 px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div class="text-xs font-semibold">Auto-Generated Twilio Function (Node.js):</div>
+          <textarea id="twilioCodeBox" rows="8" readonly class="w-full p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono text-xs"></textarea>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="copyText('twilioCodeBox', 'Twilio Function copied!')" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+              Copy Twilio Code
+            </button>
+            <span id="forwardingHint" class="text-xs text-[var(--muted-foreground)] self-center"></span>
+          </div>
+        </div>
+
+        <!-- 1-Tap 5-Star Google Review App Generator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">Client Retention Lock-In</span>
+            <h2 class="text-sm font-bold mt-1.5">1-Tap Google Review Request App Generator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Downloads a pocket web tool for the contractor's phone: after finishing a job, they type the customer's number and tap once to launch a pre-written 5-star review request text.
+            </p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <input id="rvBiz" oninput="renderAutomations()" type="text" value="Ironclad Forestry Mulching" placeholder="Client Business Name" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            <input id="rvLink" oninput="renderAutomations()" type="text" value="https://g.page/r/YOUR-GOOGLE-REVIEW-LINK/review" placeholder="Google Maps Direct Review Link" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+            <div class="text-xs font-semibold pt-1">Preview Review SMS:</div>
+            <textarea id="rvSmsPreview" rows="4" readonly class="w-full p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="downloadReviewTool()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+              ⬇ Download Contractor Review App (.html)
+            </button>
+            <button onclick="copyText('rvSmsPreview', 'Review SMS copied!')" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Copy SMS Template
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: GBP & REELS UPSELL PACK ================= -->
+    <section id="panel-upsell" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold">+$149 Checkout Bump / $997 Tier Fulfillment Generator</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Instantly generate the Google Business Profile SEO optimization pack + 5 jobsite Reel hooks from raw machine clips.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <input id="upBiz" type="text" value="Ironclad Forestry Mulching" placeholder="Business Name" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <input id="upCity" type="text" value="Tyler, TX" placeholder="Primary City, State" class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          <button onclick="generateUpsellPack()" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+            Generate Complete GBP + Reels Pack
+          </button>
+        </div>
+        <textarea id="upsellOutput" rows="12" class="w-full p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono leading-relaxed"></textarea>
+        <button onclick="copyText('upsellOutput', 'Full GBP + Reels Pack copied!')" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+          Copy Complete Deliverable
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: SETTINGS & BACKUP ================= -->
+    <section id="panel-settings" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-bold">Your Payment &amp; Demo Links (Used in Auto-Scripts)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Your Name / Sender Signature</label>
+            <input id="cfgName" type="text" placeholder="e.g. Shakil" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Your Live Demo Quote Page URL</label>
+            <input id="cfgDemoUrl" type="text" placeholder="https://your-demo-site.netlify.app" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Stripe $597/mo Payment Link</label>
+            <input id="cfgStripe597" type="text" placeholder="https://buy.stripe.com/..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Stripe $997/mo Payment Link</label>
+            <input id="cfgStripe997" type="text" placeholder="https://buy.stripe.com/..." class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2 text-xs">
+          <button onclick="saveConfig()" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Save Settings</button>
+          <button onclick="exportBackup()" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Export JSON Backup</button>
+          <button onclick="resetAllData()" class="px-3 py-2 rounded-lg border border-[var(--border)] text-[var(--error)]">Reset All CRM Data</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cabproof_suite_v3';
+
+    const VERIFIED_DAY1_LEADS = [
+      { id: 'v1', biz: 'Black Bear Forestry Mulching', phone: '(903) 253-5590', city: 'Tyler, TX (BBB A+, No Site)', niche: 'Forestry Mulching', stage: 'New', plan: 597, isSample: false },
+      { id: 'v2', biz: 'Forestry Mulching ATL', phone: '(404) 496-8984', city: 'Atlanta Metro, GA (Social Only)', niche: 'Forestry Mulching', stage: 'New', plan: 597, isSample: false },
+      { id: 'v3', biz: 'D&T Land Services LLC', phone: '(386) 848-0499', city: 'Ocala / Pierson, FL (4.8★ Gmail)', niche: 'Forestry Mulching', stage: 'New', plan: 597, isSample: false },
+      { id: 'v4', biz: 'Canopy Tree & Land Service', phone: '(352) 817-0320', city: 'Ocala, FL (4.9★ 44 Rev, Gmail)', niche: 'Forestry Mulching', stage: 'New', plan: 597, isSample: false },
+      { id: 'v5', biz: 'Integrity Excavation & Land Clearing', phone: '(352) 572-6039', city: 'Ocala, FL (Static HTML, Text-First)', niche: 'Land Clearing Excavation', stage: 'New', plan: 597, isSample: false },
+      { id: 'v6', biz: 'A A Excavation & Construction', phone: '(903) 952-0192', city: 'Tyler, TX (Legacy .net Site)', niche: 'Land Clearing Excavation', stage: 'New', plan: 597, isSample: false },
+      { id: 'v7', biz: 'R&G Land Clearing LLC', phone: '(706) 483-3851', city: 'Old Fort, TN (Owner-Operator)', niche: 'Forestry Mulching', stage: 'New', plan: 597, isSample: false },
+      { id: 'v8', biz: 'CMJ Excavation Services', phone: '(865) 265-9339', city: 'Knoxville, TN (Owner Chris)', niche: 'Forestry Mulching', stage: 'New', plan: 997, isSample: false }
+    ];
+
+    const NICHE_PRESETS = {
+      mulching: {
+        label: 'Forestry Mulching & Land Clearing',
+        headline: 'Clear Thick Brush, Trees & Overgrown Lots in Days — Get a Same-Day Ballpark Quote',
+        services: ['Forestry Mulching & Brush Clearing', 'Lot & Homesite Clearing', 'Gravel Driveway Grading', 'Fence Line & Right-of-Way Clearing'],
+        promptLabel: 'Approximate Acreage & Brush Thickness'
+      },
+      septic: {
+        label: 'Septic Tank Install & Emergency Pumping',
+        headline: 'Fast Septic Pumping, Repairs & New System Installs — Get an Instant Dispatch Quote',
+        services: ['Emergency Septic Backup / Pumping', 'New Septic System Installation', 'Drainfield Repair & Inspection', 'Real Estate Septic Inspection'],
+        promptLabel: 'Tank Issue or Property Bedrooms'
+      },
+      foam: {
+        label: 'Spray Foam Insulation & Encapsulation',
+        headline: 'Cut Energy Bills up to 40% with Open & Closed-Cell Spray Foam — Fast Sq-Ft Estimate',
+        services: ['Metal Building / Barndominium Foam', 'Attic Roof Deck Spray Foam', 'New Construction Insulation', 'Crawlspace Encapsulation'],
+        promptLabel: 'Building Size (Sq Ft) & Project Type'
+      },
+      diesel: {
+        label: '24/7 Mobile Heavy-Duty Diesel Repair',
+        headline: 'Roadside Semi-Truck, Trailer & Heavy Equipment Diesel Repair — Fast Dispatch to Your Pin',
+        services: ['Roadside Semi Breakdown', 'Computer Diagnostics & Forced Regen', 'Hydraulic Hose / Heavy Equipment', 'Fleet Preventive Maintenance'],
+        promptLabel: 'Truck/Machine Make & Highway Mile Marker'
+      }
+    };
+
+    const HOT_MARKETS = [
+      'Tyler, TX', 'Ocala, FL', 'conroe, TX', 'Crossville, TN', 'Statesville, NC',
+      'Valdosta, GA', 'Huntsville, AL', 'ocala, FL', 'Weatherford, TX', 'Spartanburg, SC'
+    ];
+
+    let state = loadState();
+    let selectedLeadId = null;
+    let scriptMode = 'vm';
+
+    function defaultState() {
+      return {
+        config: { name: 'Shakil', demoUrl: 'https://shakilbd0.github.io/cabproof-quote-engine/demo', stripe597: '', stripe997: '' },
+        leads: VERIFIED_DAY1_LEADS.map(l => Object.assign({}, l)),
+        audit: [{ ts: new Date().toLocaleTimeString(), msg: 'Connected live public Demo Engine + 8 verified leads ($0 MRR baseline).' }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function persist(auditMsg) {
+      if (auditMsg) {
+        state.audit.unshift({ ts: new Date().toLocaleTimeString(), msg: auditMsg });
+        state.audit = state.audit.slice(0, 8);
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      document.getElementById('freshnessBadge').textContent = 'Synced: ' + new Date().toLocaleTimeString();
+      renderAll();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function switchTab(name) {
+      ['overview', 'crm', 'builder', 'automation', 'upsell', 'settings'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+        const btn = document.getElementById('tab-' + t);
+        if (t === name) {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--primary)] text-[var(--primary-foreground)]';
+        } else {
+          btn.className = 'tab-btn px-3.5 py-2 rounded-t-lg bg-[var(--card)] text-[var(--muted-foreground)] border border-b-0 border-[var(--border)]';
+        }
+      });
+    }
+
+    function loadSampleProspects() {
+      VERIFIED_DAY1_LEADS.forEach(s => {
+        if (!state.leads.some(l => l.id === s.id)) state.leads.push(Object.assign({}, s));
+      });
+      selectedLeadId = state.leads[0]?.id || null;
+      persist('Reloaded 8 verified Day-1 Forestry Mulching leads.');
+      toast('8 verified leads ready in Tab 2!');
+    }
+
+    function openMapsSearch() {
+      const niche = document.getElementById('searchNiche').value;
+      const city = document.getElementById('searchCity').value.trim() || 'Tyler, TX';
+      const url = 'https://www.google.com/maps/search/' + encodeURIComponent(niche + ' near ' + city);
+      window.open(url, '_blank', 'noopener');
+      persist('Launched Google Maps search: ' + niche + ' near ' + city);
+    }
+
+    function randomHotMarket() {
+      const pick = HOT_MARKETS[Math.floor(Math.random() * HOT_MARKETS.length)];
+      document.getElementById('searchCity').value = pick;
+      toast('Selected high-growth market: ' + pick);
+    }
+
+    function addLead() {
+      const biz = document.getElementById('leadBiz').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const city = document.getElementById('leadCity').value.trim() || document.getElementById('searchCity').value.trim();
+      const plan = Number(document.getElementById('leadPlan').value) || 597;
+      const niche = document.getElementById('searchNiche').value;
+      if (!biz || !phone) {
+        toast('Enter Business Name and Cell Phone first');
+        return;
+      }
+      const id = 'L' + Date.now();
+      state.leads.unshift({ id, biz, phone, city, niche, stage: 'New', plan, isSample: false });
+      selectedLeadId = id;
+      document.getElementById('leadBiz').value = '';
+      document.getElementById('leadPhone').value = '';
+      persist('Added prospect: ' + biz);
+      toast('Added ' + biz + ' & generated SMS');
+    }
+
+    function updateLeadStage(id, newStage) {
+      const lead = state.leads.find(l => l.id === id);
+      if (!lead) return;
+      lead.stage = newStage;
+      selectedLeadId = id;
+      persist('Updated ' + lead.biz + ' -> ' + newStage);
+    }
+
+    function deleteLead(id) {
+      const idx = state.leads.findIndex(l => l.id === id);
+      if (idx === -1) return;
+      const removed = state.leads.splice(idx, 1)[0];
+      if (selectedLeadId === id) selectedLeadId = state.leads[0]?.id || null;
+      persist('Removed lead: ' + removed.biz);
+    }
+
+    function selectLead(id) {
+      selectedLeadId = id;
+      renderScript();
+      renderCRM();
+    }
+
+    function setScriptMode(mode) {
+      scriptMode = mode;
+      ['vm', 'demo', 'close'].forEach(m => {
+        const el = document.getElementById('sm-' + m);
+        el.className = m === mode
+          ? 'px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'px-2.5 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+      });
+      renderScript();
+    }
+
+    function buildLeadDemoUrl(lead, baseOverride) {
+      if (!lead) return '/demo/';
+      const cleanBiz = lead.biz.replace(' [SAMPLE]', '').trim();
+      const cleanCity = (lead.city || '').split('(')[0].trim();
+      const qs = new URLSearchParams({ biz: cleanBiz, city: cleanCity, phone: lead.phone || '' }).toString();
+      const base = (baseOverride || state.config.demoUrl || '/demo/').replace(/\/+$/, '');
+      return base + '/?' + qs;
+    }
+
+    function openLeadCustomDemo() {
+      const lead = state.leads.find(l => l.id === selectedLeadId) || state.leads[0];
+      const url = buildLeadDemoUrl(lead, state.config.demoUrl || '/demo');
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function renderScript() {
+      const lead = state.leads.find(l => l.id === selectedLeadId) || state.leads[0];
+      const badge = document.getElementById('selectedLeadBadge');
+      const out = document.getElementById('scriptOutput');
+      if (!lead) {
+        badge.textContent = 'No lead selected';
+        out.value = 'Add or select a prospect in the table to generate their personalized SMS pitch.';
+        return;
+      }
+      selectedLeadId = lead.id;
+      const cleanBiz = lead.biz.replace(' [SAMPLE]', '');
+      badge.textContent = cleanBiz;
+      const demo = state.config.demoUrl
+        ? buildLeadDemoUrl(lead, state.config.demoUrl)
+        : buildLeadDemoUrl(lead, 'https://YOUR-NETLIFY-SITE.netlify.app');
+      const stripe = lead.plan === 997
+        ? (state.config.stripe997 || '[STRIPE-$997-LINK]')
+        : (state.config.stripe597 || '[STRIPE-$597-LINK]');
+
+      if (scriptMode === 'vm') {
+        out.value = `Hey, just tried calling ${cleanBiz} and hit voicemail—figured you're in the cab running equipment. I built a quick mobile quote page for you that auto-texts callers when you miss them and grabs their lot address + photos so they don't call the next company on Google. Want me to text the demo link?`;
+      } else if (scriptMode === 'demo') {
+        out.value = `Here's the live mobile quote page I mocked up for ${cleanBiz}: ${demo}\n\nWhen you're running machines and miss a call, our system texts the landowner this link in 5 seconds so you wake up to their address + acreage ready to bid. Want me to wire this onto your business number today?`;
+      } else {
+        out.value = `Awesome—it's $0 setup and $${lead.plan}/mo month-to-month (1 saved job covers the whole year). Grab your spot here: ${stripe}\n\nAs soon as that clears, I'll text you the 10-second *71 call-forwarding code and set your page live today.`;
+      }
+    }
+
+    function sendLeadToBuilder() {
+      const lead = state.leads.find(l => l.id === selectedLeadId);
+      if (lead) {
+        document.getElementById('sbBiz').value = lead.biz.replace(' [SAMPLE]', '');
+        document.getElementById('sbPhone').value = lead.phone;
+        if (lead.city) document.getElementById('sbArea').value = lead.city + ' & Surrounding Counties';
+        updateSitePreview();
+      }
+      switchTab('builder');
+      toast('Loaded prospect details into Site Builder');
+    }
+
+    function applyNichePreset() {
+      const key = document.getElementById('sbNiche').value;
+      const p = NICHE_PRESETS[key];
+      if (p) {
+        document.getElementById('sbHeadline').value = p.headline;
+      }
+      updateSitePreview();
+    }
+
+    function updateSitePreview() {
+      const biz = escapeHtml(document.getElementById('sbBiz').value || 'Your Company');
+      const key = document.getElementById('sbNiche').value;
+      const preset = NICHE_PRESETS[key] || NICHE_PRESETS.mulching;
+      const phone = escapeHtml(document.getElementById('sbPhone').value || '(555) 019-2834');
+      const area = escapeHtml(document.getElementById('sbArea').value || 'Local Area');
+      const headline = escapeHtml(document.getElementById('sbHeadline').value || preset.headline);
+      const review = escapeHtml(document.getElementById('sbReview').value || '');
+
+      const box = document.getElementById('sitePreviewBox');
+      box.innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <div>
+              <div class="font-bold text-sm">${biz}</div>
+              <div class="text-[var(--muted-foreground)]">Serving ${area}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Call ${phone}</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="inline-block px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">★★★★★ 5.0 Rated Local Operator</div>
+            <h3 class="text-base font-bold leading-snug">${headline}</h3>
+            <p class="text-[var(--muted-foreground)]">In the cab running equipment? Fill this 30-second form and text us your project details for a fast ballpark estimate.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-2">
+            <div class="font-semibold">Instant Ballpark Quote Request</div>
+            <input disabled placeholder="Your Name &amp; Phone" class="w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)]" />
+            <input disabled placeholder="Property Address / Pin" class="w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)]" />
+            <select class="w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+              ${preset.services.map(s => `<option>${escapeHtml(s)}</option>`).join('')}
+            </select>
+            <input disabled placeholder="${escapeHtml(preset.promptLabel)}" class="w-full px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)]" />
+            <div class="w-full py-2 text-center rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+              Send Project Details &amp; Photos via Text →
+            </div>
+          </div>
+          ${review ? `<blockquote class="p-2.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] italic">"${review}" — Verified Local Landowner</blockquote>` : ''}
+        </div>
+      `;
+    }
+
+    function buildStandaloneClientHtml() {
+      const biz = escapeHtml(document.getElementById('sbBiz').value || 'Ironclad Forestry Mulching');
+      const key = document.getElementById('sbNiche').value;
+      const preset = NICHE_PRESETS[key] || NICHE_PRESETS.mulching;
+      const phone = document.getElementById('sbPhone').value.trim() || '(903) 555-0194';
+      const digits = phone.replace(/[^0-9+]/g, '');
+      const area = escapeHtml(document.getElementById('sbArea').value || 'Local Service Area');
+      const headline = escapeHtml(document.getElementById('sbHeadline').value || preset.headline);
+      const review = escapeHtml(document.getElementById('sbReview').value || '');
+      const webhook = document.getElementById('sbWebhook').value.trim();
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${biz} — Fast Local Quote</title>
+<meta name="description" content="${headline} Serving ${area}.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #111315; color: #f4f5f6; line-height: 1.5; padding-bottom: 72px; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #2a2e33; margin-bottom: 20px; }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .area { font-size: 12px; color: #9aa1a9; }
+  .call-btn { background: #e09f3e; color: #111315; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 8px; }
+  .badge { display: inline-block; background: #1e2420; color: #6ee7b7; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+  h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .sub { color: #b0b7bf; font-size: 14px; margin-bottom: 20px; }
+  .card { background: #1a1d20; border: 1px solid #2d3238; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  label { display: block; font-size: 12px; color: #b0b7bf; margin-bottom: 5px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #343a40; background: #111315; color: #fff; font-size: 15px; }
+  button { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #e09f3e; color: #111315; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .review { background: #181b1e; border-left: 3px solid #e09f3e; padding: 14px; border-radius: 8px; font-size: 14px; color: #d0d5dc; font-style: italic; }
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1d20; border-top: 1px solid #2d3238; padding: 10px 16px; text-align: center; }
+  .sticky a { color: #e09f3e; font-weight: 700; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand">${biz}</div>
+        <div class="area">Serving ${area}</div>
+      </div>
+      <a class="call-btn" href="tel:${digits}">Call ${escapeHtml(phone)}</a>
+    </div>
+    <div class="badge">★★★★★ Local Owner-Operator • Insured</div>
+    <h1>${headline}</h1>
+    <p class="sub">Running heavy equipment on a jobsite? Drop your property details below for a fast same-day ballpark quote—no waiting around.</p>
+
+    <form class="card" id="quoteForm">
+      <label>Your Name *</label>
+      <input id="qName" required placeholder="John Miller">
+      <label>Best Cell Number *</label>
+      <input id="qPhone" type="tel" required placeholder="(555) 234-5678">
+      <label>Property Address or Road / County *</label>
+      <input id="qAddr" required placeholder="1420 County Rd 42">
+      <label>Service Needed</label>
+      <select id="qService">
+        ${preset.services.map(s => `<option>${escapeHtml(s)}</option>`).join('')}
+      </select>
+      <label>${escapeHtml(preset.promptLabel)}</label>
+      <textarea id="qNotes" rows="3" placeholder="e.g. ~3 acres of thick cedar & brush, easy gate access"></textarea>
+      <button type="submit">Send Details &amp; Attach Lot Photos →</button>
+    </form>
+
+    ${review ? `<div class="review">"${review}" — Verified Customer</div>` : ''}
+  </div>
+  <div class="sticky">
+    <a href="tel:${digits}">Prefer to talk? Tap to call ${escapeHtml(phone)}</a>
+  </div>
+<script>
+document.getElementById('quoteForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var payload = {
+    name: document.getElementById('qName').value,
+    phone: document.getElementById('qPhone').value,
+    address: document.getElementById('qAddr').value,
+    service: document.getElementById('qService').value,
+    notes: document.getElementById('qNotes').value
+  };
+  var webhook = ${JSON.stringify(webhook)};
+  if (webhook) {
+    try { await fetch(webhook, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); } catch (err) {}
+  }
+  var smsBody = 'Quote Request for ${biz}: ' + payload.service + ' | Address: ' + payload.address + ' | Details: ' + payload.notes + ' | From: ' + payload.name + ' (' + payload.phone + ') — [Attach 2 photos of lot]';
+  window.location.href = 'sms:${digits}?body=' + encodeURIComponent(smsBody);
+});
+<\/script>
+</body>
+</html>`;
+    }
+
+    function downloadClientSite() {
+      const html = buildStandaloneClientHtml();
+      downloadFile('index.html', html, 'text/html');
+      persist('Downloaded standalone client quote website (index.html)');
+      toast('Downloaded index.html — drag onto Netlify Drop!');
+    }
+
+    function copyClientSiteCode() {
+      navigator.clipboard.writeText(buildStandaloneClientHtml());
+      toast('Copied complete client HTML code!');
+    }
+
+    function renderAutomations() {
+      const biz = document.getElementById('twBiz').value.trim() || 'Ironclad Forestry Mulching';
+      const owner = document.getElementById('twOwnerCell').value.trim() || '+19035550194';
+      const url = document.getElementById('twQuoteUrl').value.trim() || 'https://your-quote-page.pages.dev';
+
+      const code = `// Paste into Twilio Console -> Functions & Assets -> Create Function (/missed-call)
+// Point your $1.15 Twilio Phone Number "A Call Comes In" webhook here:
+exports.handler = async function(context, event, callback) {
+  const client = context.getTwilioClient();
+  const twiml = new Twilio.twiml.VoiceResponse();
+  const caller = event.From;
+
+  // Auto-text the caller in < 3 seconds with quote & photo link
+  if (caller && !caller.includes('anonymous')) {
+    await client.messages.create({
+      to: caller,
+      from: event.To,
+      body: "Hey! Sorry I missed your call at ${biz} — I'm in the cab running equipment right now. Reply with your property address + photos, or tap here for a fast ballpark quote: ${url}"
+    });
+    // Alert the contractor's cell with the hot lead's number
+    await client.messages.create({
+      to: "${owner}",
+      from: event.To,
+      body: "⚡ Cab-Proof Lead Alert: Missed call from " + caller + ". Auto-sent your quote link!"
+    });
+  }
+  twiml.say("Thanks for calling ${biz}. Check your text messages for our instant quote link!");
+  return callback(null, twiml);
+};`;
+      document.getElementById('twilioCodeBox').value = code;
+      document.getElementById('forwardingHint').textContent = 'Contractor dials *71 + Twilio Number once to activate conditional missed-call forwarding.';
+
+      const rvBiz = document.getElementById('rvBiz').value.trim() || biz;
+      const rvLink = document.getElementById('rvLink').value.trim() || 'https://g.page/r/REVIEW-LINK/review';
+      document.getElementById('rvSmsPreview').value = `Hey! Thanks again for choosing ${rvBiz}. As a local owner-operator, quick Google reviews help us out massively. Mind tapping here to leave a 15-second review? ${rvLink} — Appreciate you!`;
+    }
+
+    function downloadReviewTool() {
+      const rvBiz = escapeHtml(document.getElementById('rvBiz').value.trim() || 'Local Pros');
+      const rvLink = document.getElementById('rvLink').value.trim() || 'https://g.page/r/REVIEW-LINK/review';
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${rvBiz} 1-Tap Review Sender</title>
+<style>body{font-family:system-ui;background:#111315;color:#fff;padding:24px;max-width:420px;margin:auto}input,button{width:100%;padding:14px;border-radius:10px;font-size:16px;margin-top:12px;box-sizing:border-box}input{background:#1c1f24;border:1px solid #333;color:#fff}button{background:#22c55e;color:#052e16;border:none;font-weight:800;cursor:pointer}</style></head>
+<body><h2>★★★★★ ${rvBiz}</h2><p style="color:#9ca3af;font-size:14px">Enter finished customer's cell number to launch a 5-star Google review text:</p>
+<input id="p" type="tel" placeholder="(555) 234-5678"><button onclick="go()">Send 5-Star Review Text →</button>
+<script>function go(){var n=document.getElementById('p').value.replace(/[^0-9+]/g,'');var msg='Hey! Thanks again for choosing ${rvBiz}. Mind tapping here to leave a quick Google review? ${rvLink}';location.href='sms:'+n+'?body='+encodeURIComponent(msg);}<\/script></body></html>`;
+      downloadFile('review-sender.html', html, 'text/html');
+      persist('Downloaded 1-Tap Contractor Review App');
+      toast('Downloaded review-sender.html!');
+    }
+
+    function generateUpsellPack() {
+      const biz = document.getElementById('upBiz').value.trim() || 'Ironclad Forestry Mulching';
+      const city = document.getElementById('upCity').value.trim() || 'Tyler, TX';
+      const pack = `=== GOOGLE BUSINESS PROFILE (GBP) OPTIMIZATION PACK: ${biz} (${city}) ===
+
+1. PRIMARY & SECONDARY CATEGORIES:
+- Primary: Excavating Contractor
+- Secondary: Forestry Service, Land Clearing Service, Dirt Supplier, Demolition Contractor
+
+2. 750-CHAR SEO DESCRIPTION (Copy & Paste):
+${biz} provides fast, insured forestry mulching, land clearing, lot grading, and brush removal across ${city} and surrounding counties. Using commercial high-flow mulching equipment, we turn thick cedar, briars, saplings, and overgrown acreage into clean, walkable property in a single pass—with zero burn piles, zero hauling fees, and nutrient-rich mulch left behind to prevent erosion. Whether you're clearing a new homesite, cutting fence lines, opening hunting lanes, or grading a gravel driveway, you deal directly with the owner-operator. Call or text your property address today for a fast same-day ballpark quote!
+
+3. TOP 4 GBP Q&As TO SEED IMMEDIATELY:
+Q: How much does forestry mulching cost per acre near ${city}?
+A: Pricing depends on tree density and terrain, typically ranging per day or per acre. Text us your property pin + 2 photos for a same-day ballpark estimate!
+
+Q: Do I need burn permits or haul-off dumpsters?
+A: Nope! Forestry mulching grinds brush and trees directly into a clean carpet of natural mulch on the spot—no burn piles or dump trucks needed.
+
+Q: How fast can you clear a 1–5 acre lot?
+A: Most 1 to 3 acre residential lots are cleared in just 1 to 2 days depending on brush thickness.
+
+Q: Are you insured for residential and commercial land clearing?
+A: Yes, ${biz} is fully insured and locally owned right here in the ${city} area.
+
+=== 5 ZERO-EDIT MACHINE REEL HOOKS (Put Text Over 8-Second Raw Phone Clips) ===
+Reel 1: "POV: Watching 5 years of overgrown brush disappear in 12 seconds (${city})"
+Reel 2: "Why ${city} landowners are choosing forestry mulching instead of bulldozers + burn piles 👇"
+Reel 3: "What $2,500 of forestry mulching actually gets you on a thick 1.5-acre lot:"
+Reel 4: "Before vs. After 4 hours with the high-flow mulcher — ready to build!"
+Reel 5: "Need thick brush or fence lines cleared near ${city}? Text us your property address for a fast ballpark bid."`;
+
+      document.getElementById('upsellOutput').value = pack;
+      persist('Generated GBP SEO + 5 Reels Pack for ' + biz);
+      toast('Generated GBP + Reels Pack!');
+    }
+
+    function saveConfig() {
+      state.config.name = document.getElementById('cfgName').value.trim();
+      state.config.demoUrl = document.getElementById('cfgDemoUrl').value.trim();
+      state.config.stripe597 = document.getElementById('cfgStripe597').value.trim();
+      state.config.stripe997 = document.getElementById('cfgStripe997').value.trim();
+      persist('Saved Stripe & Demo URL settings');
+      toast('Settings saved!');
+    }
+
+    function exportBackup() {
+      downloadFile('cabproof-crm-backup.json', JSON.stringify(state, null, 2), 'application/json');
+      toast('Exported CRM JSON backup');
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      selectedLeadId = null;
+      renderAll();
+      toast('Workspace reset to clean $0 baseline');
+    }
+
+    function copyText(id, msg) {
+      const el = document.getElementById(id);
+      navigator.clipboard.writeText(el.value || el.textContent || '');
+      toast(msg || 'Copied!');
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function renderOverview() {
+      const realLeads = state.leads.filter(l => !l.isSample);
+      const paidLeads = realLeads.filter(l => l.stage === 'Paid Active');
+      const mrr = paidLeads.reduce((sum, l) => sum + (Number(l.plan) || 597), 0);
+      const pct = Math.min(100, Math.round((mrr / 10000) * 100));
+
+      document.getElementById('kpiMrr').textContent = '$' + mrr.toLocaleString();
+      document.getElementById('kpiMrrPct').textContent = pct + '%';
+      document.getElementById('mrrBar').style.width = pct + '%';
+      const remaining = Math.max(0, 10000 - mrr);
+      const needed597 = Math.ceil(remaining / 597);
+      document.getElementById('kpiClientsNeeded').textContent = remaining === 0 ? 'Goal Reached!' : `${needed597} more @ $597/mo`;
+
+      document.getElementById('kpiTotalLeads').textContent = state.leads.length;
+      document.getElementById('kpiContacted').textContent = state.leads.filter(l => l.stage !== 'New').length;
+      document.getElementById('kpiDemos').textContent = state.leads.filter(l => l.stage === 'Demo Sent').length;
+      document.getElementById('kpiPaid').textContent = paidLeads.length;
+
+      // Readiness / Missing Data explicit check
+      const checks = [
+        { ok: Boolean(state.config.demoUrl), label: 'Live Demo Quote URL', missing: 'Missing — generate index.html in Tab 3 & drop on Netlify' },
+        { ok: Boolean(state.config.stripe597), label: 'Stripe $597/mo Link', missing: 'Missing — paste Stripe payment link in Tab 6' },
+        { ok: realLeads.length > 0, label: 'Real Google Maps Prospects', missing: '0 real leads logged — launch Google Maps in Tab 2' }
+      ];
+      document.getElementById('readinessList').innerHTML = checks.map(c => `
+        <div class="flex items-start justify-between gap-2 p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <span class="font-medium">${c.label}</span>
+          <span class="${c.ok ? 'text-[var(--success)]' : 'text-[var(--warning)]'} font-mono text-right">${c.ok ? '✓ Ready' : '⚠ ' + c.missing}</span>
+        </div>
+      `).join('');
+
+      // Next Actions queue
+      const actions = [];
+      if (!state.config.demoUrl) actions.push({ p: 'P0', text: 'Open Tab 3 -> Download index.html -> host free on Netlify Drop for your Demo URL.', tab: 'builder' });
+      if (!state.config.stripe597) actions.push({ p: 'P0', text: 'Create your $597/mo recurring Stripe link & save it in Tab 6.', tab: 'settings' });
+      if (realLeads.length < 15) actions.push({ p: 'P1', text: 'Open Tab 2 -> Pull 25 Forestry Mulching / Land Clearing cell numbers from Google Maps.', tab: 'crm' });
+      const newLeads = state.leads.filter(l => l.stage === 'New');
+      if (newLeads.length > 0) actions.push({ p: 'P1', text: `Call & send Voicemail SMS to ${newLeads.length} uncontacted prospect(s) between 9 AM – 3 PM.`, tab: 'crm' });
+      const demoLeads = state.leads.filter(l => l.stage === 'Demo Sent');
+      if (demoLeads.length > 0) actions.push({ p: 'P1', text: `Follow up with ${demoLeads.length} hot Demo prospect(s) with your Stripe checkout link.`, tab: 'crm' });
+      if (actions.length === 0) actions.push({ p: 'P2', text: 'Send 30 daily Voicemail SMS touches to scale smoothly to 17 active clients.', tab: 'crm' });
+
+      document.getElementById('nextActionsList').innerHTML = actions.map(a => `
+        <li class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-between gap-2">
+          <div><span class="font-mono font-bold mr-1.5">[${a.p}]</span>${a.text}</div>
+          <button onclick="switchTab('${a.tab}')" class="px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">Go →</button>
+        </li>
+      `).join('');
+
+      document.getElementById('auditList').innerHTML = state.audit.map(a => `<div>${escapeHtml(a.ts)} — ${escapeHtml(a.msg)}</div>`).join('');
+    }
+
+    function renderCRM() {
+      const filter = document.getElementById('filterStage').value;
+      const tbody = document.getElementById('crmTableBody');
+      const rows = state.leads.filter(l => filter === 'ALL' || l.stage === filter);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">No prospects in this stage yet. Launch Google Maps above or click "+ Load 3 Sample Leads" in the top bar.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(l => {
+        const active = l.id === selectedLeadId ? 'bg-[var(--secondary)]' : '';
+        return `
+          <tr onclick="selectLead('${l.id}')" class="border-b border-[var(--border)] cursor-pointer hover:opacity-90 ${active}">
+            <td class="py-2.5 pr-2 font-medium">${escapeHtml(l.biz)}<div class="text-[var(--muted-foreground)]">${escapeHtml(l.city || '')}</div></td>
+            <td class="py-2.5 px-2 font-mono whitespace-nowrap">${escapeHtml(l.phone)}</td>
+            <td class="py-2.5 px-2" onclick="event.stopPropagation()">
+              <select onchange="updateLeadStage('${l.id}', this.value)" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">
+                ${['New','Voicemail Texted','Demo Sent','Paid Active'].map(st => `<option value="${st}" ${l.stage===st?'selected':''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-2.5 px-2 font-mono">$${l.plan}/mo</td>
+            <td class="py-2.5 pl-2 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+              <button onclick="selectLead('${l.id}')" class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] mr-1">SMS</button>
+              <button onclick="deleteLead('${l.id}')" class="px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderSettings() {
+      document.getElementById('cfgName').value = state.config.name || '';
+      document.getElementById('cfgDemoUrl').value = state.config.demoUrl || '';
+      document.getElementById('cfgStripe597').value = state.config.stripe597 || '';
+      document.getElementById('cfgStripe997').value = state.config.stripe997 || '';
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderCRM();
+      renderScript();
+      updateSitePreview();
+      renderAutomations();
+      renderSettings();
+    }
+
+    // Init on load
+    renderAll();
+    generateUpsellPack();
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Black Bear Forestry Mulching — Same-Day Lot Clearing Quote</title>
+  <meta name="description" content="Fast, insured forestry mulching, brush clearing, and land grading. Submit your lot address and brush details in 30 seconds for a same-day ballpark quote." />
+  <style>
+    :root {
+      --bg: hsl(150, 12%, 7%);
+      --surface: hsl(150, 10%, 11%);
+      --surface-elevated: hsl(150, 9%, 15%);
+      --border: hsl(150, 8%, 22%);
+      --text: hsl(45, 20%, 96%);
+      --muted: hsl(150, 6%, 68%);
+      --amber: hsl(38, 88%, 54%);
+      --amber-hover: hsl(38, 92%, 60%);
+      --amber-ink: hsl(150, 18%, 8%);
+      --forest: hsl(146, 45%, 38%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px 18px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .brand-name { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-area { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .header-call {
+      background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text);
+      text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 14px;
+      border-radius: 8px; white-space: nowrap; transition: background 0.15s ease;
+    }
+    .header-call:hover { background: var(--border); }
+
+    h1 {
+      font-size: clamp(1.65rem, 5vw, 2.15rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 0.96rem; margin-bottom: 22px; }
+
+    .trust-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px;
+    }
+    .trust-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; text-align: center;
+    }
+    .trust-val { font-weight: 800; font-size: 0.92rem; color: var(--amber); }
+    .trust-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 22px; box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .card-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem; transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
+
+    .cta-btn {
+      width: 100%; padding: 15px; border: none; border-radius: 10px;
+      background: var(--amber); color: var(--amber-ink); font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .cta-btn:hover { background: var(--amber-hover); }
+    .cta-btn:active { transform: scale(0.99); }
+
+    .steps {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; margin-bottom: 20px;
+    }
+    .steps h2 { font-size: 0.92rem; font-weight: 800; margin-bottom: 10px; }
+    .step-list { list-style: none; display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+    .step-list strong { color: var(--text); }
+
+    .testimonial {
+      background: var(--surface); border-left: 3px solid var(--amber);
+      padding: 14px 16px; border-radius: 8px; font-size: 0.88rem; color: var(--muted);
+    }
+    .testimonial strong { color: var(--text); display: block; margin-top: 6px; font-size: 0.8rem; }
+
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); padding: 12px 16px;
+      display: flex; justify-content: center; gap: 10px; z-index: 20;
+    }
+    .sticky-bar a {
+      max-width: 564px; width: 100%; text-align: center; text-decoration: none;
+      background: var(--surface-elevated); border: 1px solid var(--border); color: var(--amber);
+      padding: 10px 14px; border-radius: 9px; font-weight: 800; font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div id="bizName" class="brand-name">Black Bear Forestry Mulching</div>
+        <div id="bizArea" class="brand-area">Serving Tyler, TX &amp; Surrounding Counties</div>
+      </div>
+      <a id="topCallBtn" class="header-call" href="tel:9032535590">Call (903) 253-5590</a>
+    </header>
+
+    <main>
+      <h1>Turn Thick Brush, Cedar &amp; Overgrown Acreage Into Clean, Walkable Land</h1>
+      <p class="lead">
+        We run loud heavy-flow mulching equipment all day—if you missed our cab, drop your lot details below in 30 seconds for a fast same-day ballpark quote.
+      </p>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <div class="trust-val">Zero Burn Piles</div>
+          <div class="trust-lbl">Single-Pass Mulch</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">Insured</div>
+          <div class="trust-lbl">Owner-Operator</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val">Same-Day</div>
+          <div class="trust-lbl">Ballpark Estimates</div>
+        </div>
+      </div>
+
+      <section class="quote-card" aria-labelledby="formHeading">
+        <div id="formHeading" class="card-title">Request Your Same-Day Lot Quote</div>
+        <p class="card-sub">Opens a pre-filled text message so you can attach 2 quick photos of your brush or trees.</p>
+
+        <form id="instantQuoteForm">
+          <div class="field">
+            <label for="inputName">Your Name *</label>
+            <input id="inputName" type="text" required placeholder="e.g. Mike Henderson" />
+          </div>
+          <div class="field">
+            <label for="inputAddress">Property Address or County Road *</label>
+            <input id="inputAddress" type="text" required placeholder="e.g. CR 219 / 4 miles north of town" />
+          </div>
+          <div class="field">
+            <label for="inputService">Work Needed</label>
+            <select id="inputService">
+              <option value="Forestry Mulching & Underbrush">Forestry Mulching &amp; Underbrush Clearing</option>
+              <option value="New Homesite / Pad Clearing">New Homesite / Building Pad Clearing</option>
+              <option value="Fence Line / Hunting Lanes">Fence Lines, Trails &amp; Hunting Lanes</option>
+              <option value="Driveway Grading & Dirt Work">Driveway Grading &amp; Dirt Work</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inputAcres">Approximate Acreage &amp; Tree Density</label>
+            <textarea id="inputAcres" rows="2" placeholder="e.g. ~2.5 acres of thick yaupon & saplings, 12ft gate access"></textarea>
+          </div>
+          <button id="submitQuoteBtn" type="submit" class="cta-btn">
+            Text Lot Details &amp; Attach Photos →
+          </button>
+        </form>
+      </section>
+
+      <section class="steps">
+        <h2>How One-Pass Forestry Mulching Saves You Money</h2>
+        <ul class="step-list">
+          <li><strong>1. Text Your Pin &amp; Photos:</strong> We review satellite acreage + brush density right from the cab.</li>
+          <li><strong>2. Clear Ballpark Price:</strong> Know your day-rate or per-acre range before we haul out.</li>
+          <li><strong>3. Zero Haul-Off Fees:</strong> Trees and briars are ground into erosion-stopping top mulch on the spot.</li>
+        </ul>
+      </section>
+
+      <div class="testimonial">
+        "Cleared 3 acres of thick brush and cedar in a single day without tearing up our topsoil or leaving giant burn piles. Night-and-day difference."
+        <strong>— Verified Local Landowner • ★★★★★</strong>
+      </div>
+    </main>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="bottomCallBtn" href="tel:9032535590">Prefer to talk? Tap to Call (903) 253-5590</a>
+  </div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const biz = params.get('biz') || 'Black Bear Forestry Mulching';
+      const cityRaw = params.get('city') || 'Tyler, TX';
+      const city = cityRaw.split('(')[0].trim();
+      const phone = params.get('phone') || '(903) 253-5590';
+      const digits = phone.replace(/[^0-9+]/g, '') || '9032535590';
+
+      document.getElementById('pageTitle').textContent = biz + ' — Same-Day Lot Clearing Quote';
+      document.getElementById('bizName').textContent = biz;
+      document.getElementById('bizArea').textContent = 'Serving ' + city + ' & Surrounding Counties';
+      document.getElementById('topCallBtn').textContent = 'Call ' + phone;
+      document.getElementById('topCallBtn').href = 'tel:' + digits;
+      document.getElementById('bottomCallBtn').textContent = 'Prefer to talk? Tap to Call ' + phone;
+      document.getElementById('bottomCallBtn').href = 'tel:' + digits;
+
+      document.getElementById('instantQuoteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('inputName').value.trim();
+        const addr = document.getElementById('inputAddress').value.trim();
+        const svc = document.getElementById('inputService').value;
+        const acres = document.getElementById('inputAcres').value.trim();
+        const msg = 'Hi ' + biz + '! Quote request from ' + name + ' | Service: ' + svc + ' | Location: ' + addr + ' | Acreage/Notes: ' + (acres || 'See attached photos');
+        window.location.href = 'sms:' + digits + '?body=' + encodeURIComponent(msg);
+      });
+    })();
+  </script>
+</body>
+</html>
