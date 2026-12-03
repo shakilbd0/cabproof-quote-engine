@@ -10,17 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --color-bg: #090D12;
-      --color-surface: #111720;
-      --color-surface-raised: #17202C;
-      --color-border: #263244;
-      --color-border-strong: #36465E;
-      --color-fg: #F8FAFC;
-      --color-muted: #9EB0C7;
-      --color-accent: #F97316;
-      --color-accent-hover: #FB923C;
-      --color-on-accent: #090D12;
-      --color-positive: #22C55E;
+      --color-bg: #F8FAFC;
+      --color-surface: #FFFFFF;
+      --color-surface-raised: #F1F5F9;
+      --color-border: #E2E8F0;
+      --color-border-strong: #CBD5E1;
+      --color-fg: #0F172A;
+      --color-muted: #475569;
+      --color-accent: #C2410C;
+      --color-accent-hover: #9A3412;
+      --color-on-accent: #FFFFFF;
+      --color-positive: #15803D;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --radius-md: 10px;
@@ -59,7 +59,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 13, 18, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--color-border);
@@ -113,7 +113,7 @@
       cursor: pointer;
     }
     .btn-call-top:hover {
-      background: #202C3D;
+      background: #E2E8F0;
       border-color: var(--color-muted);
     }
 
@@ -222,7 +222,7 @@
       border: 1px solid var(--color-border-strong);
       border-radius: var(--radius-lg);
       padding: 22px 20px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
     @media (min-width: 768px) {
       .quote-panel { padding: 26px 24px; }
@@ -330,7 +330,7 @@
       transition: border-color var(--transition-fast);
     }
     .field textarea { min-height: 76px; resize: vertical; }
-    .field input::placeholder, .field textarea::placeholder { color: #64748B; }
+    .field input::placeholder, .field textarea::placeholder { color: #94A3B8; }
     .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--color-accent);
       outline: none;
@@ -339,7 +339,7 @@
       display: none;
       margin-top: 5px;
       font-size: 0.78rem;
-      color: #F87171;
+      color: #DC2626;
     }
 
     .btn-primary-cta {
@@ -424,7 +424,7 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       z-index: 50;
-      background: rgba(17, 23, 32, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--color-border-strong);
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
