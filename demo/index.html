@@ -2,194 +2,675 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="pageTitle">Black Bear Forestry Mulching — Same-Day Lot Clearing Quote</title>
-  <meta name="description" content="Fast, insured forestry mulching, brush clearing, and land grading. Submit your lot address and brush details in 30 seconds for a same-day ballpark quote." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title id="pageTitle">Black Bear Forestry Mulching — Instant Acreage &amp; Lot Clearing Quote</title>
+  <meta name="description" content="Commercial high-flow forestry mulching, land clearing, and homesite prep. Calculate a ballpark acreage estimate in 30 seconds and text lot photos directly to the operator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: hsl(150, 12%, 7%);
-      --surface: hsl(150, 10%, 11%);
-      --surface-elevated: hsl(150, 9%, 15%);
-      --border: hsl(150, 8%, 22%);
-      --text: hsl(45, 20%, 96%);
-      --muted: hsl(150, 6%, 68%);
-      --amber: hsl(38, 88%, 54%);
-      --amber-hover: hsl(38, 92%, 60%);
-      --amber-ink: hsl(150, 18%, 8%);
-      --forest: hsl(146, 45%, 38%);
+      --color-bg: #090D12;
+      --color-surface: #111720;
+      --color-surface-raised: #17202C;
+      --color-border: #263244;
+      --color-border-strong: #36465E;
+      --color-fg: #F8FAFC;
+      --color-muted: #9EB0C7;
+      --color-accent: #F97316;
+      --color-accent-hover: #FB923C;
+      --color-on-accent: #090D12;
+      --color-positive: #22C55E;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition-fast: 160ms cubic-bezier(0.2, 0, 0, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.55;
-      padding-bottom: 84px;
+      background-color: var(--color-bg);
+      color: var(--color-fg);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px 18px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
-    }
-    .brand-name { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-area { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .header-call {
-      background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text);
-      text-decoration: none; font-weight: 700; font-size: 0.82rem; padding: 9px 14px;
-      border-radius: 8px; white-space: nowrap; transition: background 0.15s ease;
-    }
-    .header-call:hover { background: var(--border); }
 
-    h1 {
-      font-size: clamp(1.65rem, 5vw, 2.15rem);
-      line-height: 1.16;
-      letter-spacing: -0.025em;
+    @media (min-width: 1024px) {
+      body { padding-bottom: 48px; }
+    }
+
+    a, button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 18, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .topbar-inner { padding: 14px 28px; }
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border-strong);
+      display: grid; place-items: center; flex-shrink: 0;
+      color: var(--color-accent);
+    }
+    .brand-text { min-width: 0; }
+    .brand-name {
+      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-meta {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; color: var(--color-muted);
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--color-positive); flex-shrink: 0;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .btn-call-top {
+      min-height: 44px; padding: 0 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      color: var(--color-fg); text-decoration: none;
+      font-weight: 700; font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+      cursor: pointer;
+    }
+    .btn-call-top:hover {
+      background: #202C3D;
+      border-color: var(--color-muted);
+    }
+
+    /* Main Grid Layout */
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    @media (min-width: 768px) {
+      .shell { padding: 36px 28px 56px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 40px;
+      }
+    }
+
+    /* Left Column: Story, Equipment & Proof */
+    .headline {
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
       font-weight: 800;
-      margin-bottom: 12px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--color-fg);
+      text-wrap: balance;
+      margin-bottom: 14px;
     }
-    .lead { color: var(--muted); font-size: 0.96rem; margin-bottom: 22px; }
+    .subheadline {
+      font-size: 1.02rem;
+      color: var(--color-muted);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
 
-    .trust-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px;
+    .media-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      margin-bottom: 20px;
     }
-    .trust-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; text-align: center;
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
     }
-    .trust-val { font-weight: 800; font-size: 0.92rem; color: var(--amber); }
-    .trust-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .media-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      font-size: 0.8125rem;
+      color: var(--color-muted);
+    }
+    .media-caption strong { color: var(--color-fg); font-weight: 600; }
 
-    .quote-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; margin-bottom: 22px; box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+    /* 3-Pillar Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
     }
-    .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
-    .card-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .spec-box {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+    }
+    .spec-kicker {
+      display: flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-bottom: 4px;
+    }
+    .spec-title { font-weight: 700; font-size: 0.9rem; color: var(--color-fg); }
+    .spec-desc { font-size: 0.78rem; color: var(--color-muted); margin-top: 2px; }
 
-    .field { margin-bottom: 13px; }
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; padding: 12px 13px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.95rem; transition: border-color 0.15s;
+    @media (max-width: 520px) {
+      .spec-strip { grid-template-columns: 1fr; }
+      .spec-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+      .spec-kicker { margin-bottom: 0; }
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
 
-    .cta-btn {
-      width: 100%; padding: 15px; border: none; border-radius: 10px;
-      background: var(--amber); color: var(--amber-ink); font-size: 1rem; font-weight: 800;
-      cursor: pointer; transition: background 0.15s ease, transform 0.1s ease;
+    /* Right Column: Sticky Estimator + Instant Quote Card */
+    .quote-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
     }
-    .cta-btn:hover { background: var(--amber-hover); }
-    .cta-btn:active { transform: scale(0.99); }
+    @media (min-width: 768px) {
+      .quote-panel { padding: 26px 24px; }
+    }
+    @media (min-width: 1024px) {
+      .quote-panel { position: sticky; top: 88px; }
+    }
 
-    .steps {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px 18px; margin-bottom: 20px;
+    .panel-header {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 18px;
     }
-    .steps h2 { font-size: 0.92rem; font-weight: 800; margin-bottom: 10px; }
-    .step-list { list-style: none; display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
-    .step-list strong { color: var(--text); }
+    .panel-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .panel-sub { font-size: 0.85rem; color: var(--color-muted); margin-top: 4px; }
 
-    .testimonial {
-      background: var(--surface); border-left: 3px solid var(--amber);
-      padding: 14px 16px; border-radius: 8px; font-size: 0.88rem; color: var(--muted);
+    /* Interactive Acreage Ballpark Calculator */
+    .calc-box {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
     }
-    .testimonial strong { color: var(--text); display: block; margin-top: 6px; font-size: 0.8rem; }
+    .calc-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .calc-label { font-size: 0.8rem; font-weight: 600; color: var(--color-muted); }
+    .calc-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-fg);
+      font-variant-numeric: tabular-nums;
+    }
 
-    .sticky-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
-      border-top: 1px solid var(--border); padding: 12px 16px;
-      display: flex; justify-content: center; gap: 10px; z-index: 20;
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+      background: transparent;
     }
-    .sticky-bar a {
-      max-width: 564px; width: 100%; text-align: center; text-decoration: none;
-      background: var(--surface-elevated); border: 1px solid var(--border); color: var(--amber);
-      padding: 10px 14px; border-radius: 9px; font-weight: 800; font-size: 0.88rem;
+
+    .density-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .density-btn {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .density-btn[aria-pressed="true"] {
+      background: var(--color-surface-raised);
+      border-color: var(--color-accent);
+      color: var(--color-fg);
+    }
+
+    .estimate-banner {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .estimate-label { font-size: 0.78rem; color: var(--color-muted); }
+    .estimate-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-fg);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-fg);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast);
+    }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #64748B; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--color-accent);
+      outline: none;
+    }
+    .field-error {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: #F87171;
+    }
+
+    .btn-primary-cta {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background var(--transition-fast), opacity var(--transition-fast);
+    }
+    .btn-primary-cta:hover { background: var(--color-accent-hover); }
+    .btn-primary-cta:active { opacity: 0.92; }
+
+    .helper-foot {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    /* Secondary Section: Before/After + Verified Review */
+    .proof-section {
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid var(--color-border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .proof-section { grid-template-columns: 1.05fr 0.95fr; gap: 36px; }
+    }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--color-muted);
+    }
+    .checklist li strong { color: var(--color-fg); }
+    .check-icon { color: var(--color-positive); flex-shrink: 0; margin-top: 3px; }
+
+    .review-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .stars-row {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+    .review-quote { font-size: 0.92rem; color: var(--color-fg); font-style: italic; }
+    .review-author { font-size: 0.8rem; color: var(--color-muted); margin-top: 8px; font-weight: 600; }
+
+    /* Mobile Safe-Area Sticky Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(17, 23, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--color-border-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+    }
+    @media (min-width: 1024px) {
+      .mobile-bar { display: none; }
+    }
+    .mob-call, .mob-sms {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .mob-call {
+      background: var(--color-surface-raised);
+      border: 1px solid var(--color-border-strong);
+      color: var(--color-fg);
+    }
+    .mob-sms {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/>
+            <circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div id="bizName" class="brand-name">Black Bear Forestry Mulching</div>
+          <div class="brand-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="bizArea">Serving Tyler, TX &amp; Surrounding Counties</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a id="topCallBtn" href="tel:9032535590" class="btn-call-top" aria-label="Call operator directly">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="topPhoneText">(903) 253-5590</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero-grid">
+
+      <!-- Left Column: Visual Showcase & Authority -->
       <div>
-        <div id="bizName" class="brand-name">Black Bear Forestry Mulching</div>
-        <div id="bizArea" class="brand-area">Serving Tyler, TX &amp; Surrounding Counties</div>
+        <h1 class="headline">Clear Thick Brush, Cedar &amp; Overgrown Lots in One Pass — Without Burn Piles</h1>
+        <p class="subheadline">
+          Running commercial high-flow mulching equipment means we can't always hear the phone in the cab. Calculate a quick ballpark below and text your property pin for a same-day quote.
+        </p>
+
+        <figure class="media-frame">
+          <picture>
+            <source srcset="./assets/hero-mulcher.webp" type="image/webp" />
+            <img src="./assets/hero-mulcher.jpg" width="1280" height="720" fetchpriority="high" alt="Commercial high-flow track loader forestry mulcher clearing overgrown brush into wood mulch" />
+          </picture>
+          <figcaption class="media-caption">
+            <span><strong>Commercial High-Flow Drum Mulcher</strong> • Leaves nutrient-rich topsoil mulch</span>
+            <span>Fully Insured Operator</span>
+          </figcaption>
+        </figure>
+
+        <div class="spec-strip">
+          <div class="spec-box">
+            <div>
+              <div class="spec-kicker">01 / SPEED</div>
+              <div class="spec-title">1–3 Acres / Day</div>
+            </div>
+            <div class="spec-desc">Typical clearing pace depending on stem thickness</div>
+          </div>
+          <div class="spec-box">
+            <div>
+              <div class="spec-kicker">02 / CLEAN</div>
+              <div class="spec-title">$0 Haul-Off Fees</div>
+            </div>
+            <div class="spec-desc">No dump trucks, ruts, or smoky burn permits</div>
+          </div>
+          <div class="spec-box">
+            <div>
+              <div class="spec-kicker">03 / DIRECT</div>
+              <div class="spec-title">Owner-Operated</div>
+            </div>
+            <div class="spec-desc">Deal straight with the operator on your land</div>
+          </div>
+        </div>
       </div>
-      <a id="topCallBtn" class="header-call" href="tel:9032535590">Call (903) 253-5590</a>
-    </header>
 
-    <main>
-      <h1>Turn Thick Brush, Cedar &amp; Overgrown Acreage Into Clean, Walkable Land</h1>
-      <p class="lead">
-        We run loud heavy-flow mulching equipment all day—if you missed our cab, drop your lot details below in 30 seconds for a fast same-day ballpark quote.
-      </p>
-
-      <div class="trust-row">
-        <div class="trust-item">
-          <div class="trust-val">Zero Burn Piles</div>
-          <div class="trust-lbl">Single-Pass Mulch</div>
+      <!-- Right Column: Interactive Ballpark Calculator + SMS Quote Form -->
+      <section id="quoteBox" class="quote-panel" aria-labelledby="quoteHeading">
+        <div class="panel-header">
+          <h2 id="quoteHeading" class="panel-title">Instant Ballpark &amp; Photo Quote</h2>
+          <p class="panel-sub">Slide your acreage to preview an estimated range, then text us your pin &amp; 2 lot photos.</p>
         </div>
-        <div class="trust-item">
-          <div class="trust-val">Insured</div>
-          <div class="trust-lbl">Owner-Operator</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-val">Same-Day</div>
-          <div class="trust-lbl">Ballpark Estimates</div>
-        </div>
-      </div>
 
-      <section class="quote-card" aria-labelledby="formHeading">
-        <div id="formHeading" class="card-title">Request Your Same-Day Lot Quote</div>
-        <p class="card-sub">Opens a pre-filled text message so you can attach 2 quick photos of your brush or trees.</p>
+        <!-- Interactive Estimator -->
+        <div class="calc-box">
+          <div class="calc-row">
+            <label for="acreSlider" class="calc-label">Estimated Area to Clear</label>
+            <span id="acreReadout" class="calc-val">2.0 Acres</span>
+          </div>
+          <input id="acreSlider" type="range" min="0.5" max="15" step="0.5" value="2" />
 
-        <form id="instantQuoteForm">
+          <div class="density-group" role="group" aria-label="Brush density level">
+            <button type="button" class="density-btn" data-density="light" aria-pressed="false">Light Brush</button>
+            <button type="button" class="density-btn" data-density="medium" aria-pressed="true">Medium Cedar</button>
+            <button type="button" class="density-btn" data-density="heavy" aria-pressed="false">Thick Timber</button>
+          </div>
+
+          <div class="estimate-banner">
+            <span class="estimate-label">Non-binding ballpark (<span id="estDays">~1 day</span>):</span>
+            <span id="estRange" class="estimate-price">$1,800 – $2,600</span>
+          </div>
+        </div>
+
+        <form id="instantQuoteForm" novalidate>
           <div class="field">
             <label for="inputName">Your Name *</label>
-            <input id="inputName" type="text" required placeholder="e.g. Mike Henderson" />
+            <input id="inputName" type="text" autocomplete="name" required placeholder="Mike Henderson" />
+            <div id="errName" class="field-error">Please enter your name so we know who to reply to.</div>
           </div>
+
           <div class="field">
-            <label for="inputAddress">Property Address or County Road *</label>
-            <input id="inputAddress" type="text" required placeholder="e.g. CR 219 / 4 miles north of town" />
+            <label for="inputAddress">Property Address, Road or County Pin *</label>
+            <input id="inputAddress" type="text" autocomplete="street-address" required placeholder="e.g. 1420 County Rd 219" />
+            <div id="errAddr" class="field-error">Please include the road, zip, or county location.</div>
           </div>
+
           <div class="field">
-            <label for="inputService">Work Needed</label>
+            <label for="inputService">Project Type</label>
             <select id="inputService">
-              <option value="Forestry Mulching & Underbrush">Forestry Mulching &amp; Underbrush Clearing</option>
-              <option value="New Homesite / Pad Clearing">New Homesite / Building Pad Clearing</option>
-              <option value="Fence Line / Hunting Lanes">Fence Lines, Trails &amp; Hunting Lanes</option>
-              <option value="Driveway Grading & Dirt Work">Driveway Grading &amp; Dirt Work</option>
+              <option value="Forestry Mulching & Brush Clearing">Forestry Mulching &amp; Underbrush Clearing</option>
+              <option value="New Homesite / Building Pad Prep">New Homesite / Building Pad Clearing</option>
+              <option value="Fence Lines, Trails & Hunting Lanes">Fence Lines, Trails &amp; Shooting Lanes</option>
+              <option value="Driveway Grading & Excavation">Driveway Grading &amp; Dirt Work</option>
             </select>
           </div>
+
           <div class="field">
-            <label for="inputAcres">Approximate Acreage &amp; Tree Density</label>
-            <textarea id="inputAcres" rows="2" placeholder="e.g. ~2.5 acres of thick yaupon & saplings, 12ft gate access"></textarea>
+            <label for="inputNotes">Gate Width or Property Notes (Optional)</label>
+            <textarea id="inputNotes" placeholder="e.g. 12ft gate, mostly yaupon &amp; 4-inch pines, dry ground"></textarea>
           </div>
-          <button id="submitQuoteBtn" type="submit" class="cta-btn">
-            Text Lot Details &amp; Attach Photos →
+
+          <button id="submitQuoteBtn" type="submit" class="btn-primary-cta">
+            <span>Text Quote Details &amp; Attach Photos</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
           </button>
+          <p class="helper-foot">Opens your SMS app pre-filled — attach 2 quick photos of the brush &amp; hit send.</p>
         </form>
       </section>
+    </div>
 
-      <section class="steps">
-        <h2>How One-Pass Forestry Mulching Saves You Money</h2>
-        <ul class="step-list">
-          <li><strong>1. Text Your Pin &amp; Photos:</strong> We review satellite acreage + brush density right from the cab.</li>
-          <li><strong>2. Clear Ballpark Price:</strong> Know your day-rate or per-acre range before we haul out.</li>
-          <li><strong>3. Zero Haul-Off Fees:</strong> Trees and briars are ground into erosion-stopping top mulch on the spot.</li>
+    <!-- Before / After Proof & Verified Review -->
+    <section class="proof-section" aria-labelledby="proofHeading">
+      <figure class="media-frame" style="margin-bottom: 0;">
+        <picture>
+          <source srcset="./assets/before-after.webp" type="image/webp" />
+          <img src="./assets/before-after.jpg" width="1280" height="720" loading="lazy" alt="Before and after comparison showing thick overgrown briars transformed into walkable mulched parkland under mature oak trees" />
+        </picture>
+        <figcaption class="media-caption">
+          <span><strong>Left:</strong> Impenetrable briars &amp; cedar</span>
+          <span><strong>Right:</strong> Walkable park finish in 1 afternoon</span>
+        </figcaption>
+      </figure>
+
+      <div>
+        <h2 id="proofHeading" class="section-title">Why Landowners Prefer High-Flow Mulching Over Bulldozers</h2>
+        <p style="color: var(--color-muted); font-size: 0.95rem;">
+          Bulldozers rip up feeder roots, destroy topsoil, and leave massive dirt-filled burn piles that smolder for weeks. Selective forestry mulching keeps your mature oaks healthy while turning unwanted brush into erosion-controlling mulch.
+        </p>
+
+        <ul class="checklist">
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Protect Desirable Trees:</strong> Precision cutting right around mature oaks, pines, and property lines.</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Zero Erosion or Mud Ruts:</strong> Immediate natural mulch blanket stabilizes sloped ground in heavy rain.</span>
+          </li>
+          <li>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Fast Satellite + Photo Bids:</strong> Know your realistic cost before taking time off work for a walkthrough.</span>
+          </li>
         </ul>
-      </section>
 
-      <div class="testimonial">
-        "Cleared 3 acres of thick brush and cedar in a single day without tearing up our topsoil or leaving giant burn piles. Night-and-day difference."
-        <strong>— Verified Local Landowner • ★★★★★</strong>
+        <div class="review-card">
+          <div class="stars-row" aria-label="5 out of 5 stars">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="review-quote">
+            "Texted two photos of our overgrown 3-acre homesite at lunch, had a ballpark quote by 4 PM, and the entire lot looked like a state park two days later."
+          </p>
+          <div class="review-author">Verified Local Property Owner</div>
+        </div>
       </div>
-    </main>
-  </div>
+    </section>
+  </main>
 
-  <div class="sticky-bar">
-    <a id="bottomCallBtn" href="tel:9032535590">Prefer to talk? Tap to Call (903) 253-5590</a>
+  <!-- Mobile Sticky Dual Action Bar -->
+  <div class="mobile-bar">
+    <a id="mobCallBtn" href="tel:9032535590" class="mob-call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Call Direct</span>
+    </a>
+    <a href="#quoteBox" class="mob-sms">
+      <span>Instant SMS Quote</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </svg>
+    </a>
   </div>
 
   <script>
@@ -197,26 +678,92 @@
       const params = new URLSearchParams(window.location.search);
       const biz = params.get('biz') || 'Black Bear Forestry Mulching';
       const cityRaw = params.get('city') || 'Tyler, TX';
-      const city = cityRaw.split('(')[0].trim();
+      const city = cityRaw.split('(')[0].trim() || 'Local Area';
       const phone = params.get('phone') || '(903) 253-5590';
       const digits = phone.replace(/[^0-9+]/g, '') || '9032535590';
 
-      document.getElementById('pageTitle').textContent = biz + ' — Same-Day Lot Clearing Quote';
+      document.getElementById('pageTitle').textContent = biz + ' — Instant Acreage & Lot Clearing Quote';
       document.getElementById('bizName').textContent = biz;
       document.getElementById('bizArea').textContent = 'Serving ' + city + ' & Surrounding Counties';
-      document.getElementById('topCallBtn').textContent = 'Call ' + phone;
+      document.getElementById('topPhoneText').textContent = phone;
       document.getElementById('topCallBtn').href = 'tel:' + digits;
-      document.getElementById('bottomCallBtn').textContent = 'Prefer to talk? Tap to Call ' + phone;
-      document.getElementById('bottomCallBtn').href = 'tel:' + digits;
+      document.getElementById('mobCallBtn').href = 'tel:' + digits;
 
+      // Interactive Acreage & Brush Density Estimator
+      const slider = document.getElementById('acreSlider');
+      const acreReadout = document.getElementById('acreReadout');
+      const estRange = document.getElementById('estRange');
+      const estDays = document.getElementById('estDays');
+      const densityBtns = document.querySelectorAll('.density-btn');
+      let density = 'medium';
+
+      const RATES = {
+        light: { low: 650, high: 950, acresPerDay: 3.0, label: 'Light Brush' },
+        medium: { low: 900, high: 1300, acresPerDay: 2.0, label: 'Medium Cedar' },
+        heavy: { low: 1250, high: 1750, acresPerDay: 1.2, label: 'Thick Timber' }
+      };
+
+      function updateCalc() {
+        const acres = parseFloat(slider.value) || 2;
+        const r = RATES[density];
+        acreReadout.textContent = acres.toFixed(1) + (acres === 1 ? ' Acre' : ' Acres');
+        const minCost = Math.max(950, Math.round((acres * r.low) / 50) * 50);
+        const maxCost = Math.max(1350, Math.round((acres * r.high) / 50) * 50);
+        const days = Math.max(0.5, Math.round((acres / r.acresPerDay) * 2) / 2);
+        estDays.textContent = days <= 1 ? '~1 day' : '~' + days + ' days';
+        estRange.textContent = '$' + minCost.toLocaleString() + ' – $' + maxCost.toLocaleString();
+        return { acres, densityLabel: r.label, rangeText: '$' + minCost.toLocaleString() + '–$' + maxCost.toLocaleString() };
+      }
+
+      slider.addEventListener('input', updateCalc);
+      densityBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          density = btn.getAttribute('data-density');
+          densityBtns.forEach(function(b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          updateCalc();
+        });
+      });
+      updateCalc();
+
+      // Accessible Inline Validation + Native SMS Deep Link
       document.getElementById('instantQuoteForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const name = document.getElementById('inputName').value.trim();
-        const addr = document.getElementById('inputAddress').value.trim();
+        const nameEl = document.getElementById('inputName');
+        const addrEl = document.getElementById('inputAddress');
+        const errName = document.getElementById('errName');
+        const errAddr = document.getElementById('errAddr');
+
+        let valid = true;
+        if (!nameEl.value.trim()) {
+          errName.style.display = 'block';
+          nameEl.focus();
+          valid = false;
+        } else {
+          errName.style.display = 'none';
+        }
+
+        if (!addrEl.value.trim()) {
+          errAddr.style.display = 'block';
+          if (valid) addrEl.focus();
+          valid = false;
+        } else {
+          errAddr.style.display = 'none';
+        }
+        if (!valid) return;
+
+        const est = updateCalc();
         const svc = document.getElementById('inputService').value;
-        const acres = document.getElementById('inputAcres').value.trim();
-        const msg = 'Hi ' + biz + '! Quote request from ' + name + ' | Service: ' + svc + ' | Location: ' + addr + ' | Acreage/Notes: ' + (acres || 'See attached photos');
-        window.location.href = 'sms:' + digits + '?body=' + encodeURIComponent(msg);
+        const notes = document.getElementById('inputNotes').value.trim();
+        const sms = [
+          'Hi ' + biz + ' — Lot Quote Request:',
+          '• Name: ' + nameEl.value.trim(),
+          '• Property: ' + addrEl.value.trim(),
+          '• Scope: ' + est.acres.toFixed(1) + ' ac (' + est.densityLabel + ') — ' + svc,
+          '• Web Est: ' + est.rangeText,
+          notes ? '• Notes: ' + notes : '• Attaching 2 lot photos below:'
+        ].join('\n');
+
+        window.location.href = 'sms:' + digits + '?body=' + encodeURIComponent(sms);
       });
     })();
   </script>
